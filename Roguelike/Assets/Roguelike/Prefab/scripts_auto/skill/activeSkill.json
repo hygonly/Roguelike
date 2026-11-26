@@ -1,0 +1,11 @@
+[
+  {
+    "skillID": "101",
+    "skillType": "Basic",
+    "skillName": "테스트",
+    "skillDesc": "테스트",
+    "prefab": "test",
+    "cooldownPolicy": "1",
+    "cooldown": "1"
+  }
+]

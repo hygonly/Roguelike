@@ -5,24 +5,28 @@ using UnityEngine;
 
 public partial class JsonDataManager
 {
-    private Dictionary<int, ActiveSkillInfoScript> mActiveSkillInfoScripts = new Dictionary<int, ActiveSkillInfoScript>();
-    private Dictionary<int, List<ActiveSkillEffectInfoScript>> mActiveSkillEffectScripts = new Dictionary<int, List<ActiveSkillEffectInfoScript>>();
-    
-    private Dictionary<int, List<SkillConditionInfoScript>> mSkillConditionInfoScripts = new Dictionary<int, List<SkillConditionInfoScript>>();
+    private Dictionary<int, ActiveSkillScript> mActiveSkillScripts = new Dictionary<int, ActiveSkillScript>();
+    private Dictionary<int, List<ActiveSkillEffectScript>> mActiveSkillEffectScripts = new Dictionary<int, List<ActiveSkillEffectScript>>();
+    private Dictionary<int, List<SkillConditionScript>> mSkillConditionScripts = new Dictionary<int, List<SkillConditionScript>>();
+    private Dictionary<int, SkillTargetPolicyScript> mSkillTargetPolicyScripts = new Dictionary<int, SkillTargetPolicyScript>();
 
     public UniTask LoadSkill()
     {
-        mActiveSkillInfoScripts.Clear();
+        mActiveSkillScripts.Clear();
         mActiveSkillEffectScripts.Clear();
-        mSkillConditionInfoScripts.Clear();
+        mSkillConditionScripts.Clear();
+        mSkillTargetPolicyScripts.Clear();
 
-        mActiveSkillInfoScripts = GetActiveSkillInfoScriptList.ToDictionary(k => k.skillID, v => v);
+        mActiveSkillScripts = GetActiveSkillScriptList.ToDictionary(k => k.skillID, v => v);
 
-        mActiveSkillEffectScripts = GetActiveSkillEffectInfoScriptList.GroupBy(g => g.skillID)
+        mActiveSkillEffectScripts = GetActiveSkillEffectScriptList.GroupBy(g => g.skillID)
                                                                       .ToDictionary(k => k.Key, v => v.ToList());
 
-        mSkillConditionInfoScripts = GetSkillConditionInfoScriptList.GroupBy(g => g.skillID)
+        mSkillConditionScripts = GetSkillConditionScriptList.GroupBy(g => g.effectID)
                                                                     .ToDictionary(k => k.Key, v => v.ToList());
+
+        mSkillTargetPolicyScripts = GetSkillTargetPolicyScriptList.ToDictionary(k => k.effectID, v => v);
+
         return UniTask.CompletedTask;
     }
 }

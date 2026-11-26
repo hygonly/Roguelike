@@ -1,0 +1,16 @@
+[
+  {
+    "skillID": "101",
+    "effectID": "101",
+    "index": "1",
+    "effectType": "Hit",
+    "delay": "0.1"
+  },
+  {
+    "skillID": "101",
+    "effectID": "102",
+    "index": "2",
+    "effectType": "Hit",
+    "delay": "0.2"
+  }
+]

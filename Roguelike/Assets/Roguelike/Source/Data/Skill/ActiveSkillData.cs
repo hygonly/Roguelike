@@ -4,7 +4,7 @@ public class ActiveSkillData : SkillData
 {
     public class Builder : Builder<ActiveSkillData>
     {
-        public Builder SetSkillData(ActiveSkillInfoScript _script)
+        public Builder SetSkillData(ActiveSkillScript _script)
         {
             mSkillData.mSkillID = _script.skillID;
             mSkillData.mSkillName = _script.skillName;

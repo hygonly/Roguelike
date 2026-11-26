@@ -101,11 +101,12 @@ public class Defines
 
     public enum ActiveSkillType
     {
-        Instant,
-        Casting,
+        Basic,
+        Skill,
+        PassiveSkill,
     }
 
-    public enum SkillEffectType
+    public enum EffectType
     {
         None,
         Hit,             //피격
@@ -137,7 +138,15 @@ public class Defines
         Preload,    //에너지 채우기
     }
 
-    public enum EffectHitType
+    public enum TargetPolicy
+    {
+        None,
+        Enemy,
+        Me,
+        All,
+    }
+
+    public enum EffectTypeHit
     {
         None,
         Damage,

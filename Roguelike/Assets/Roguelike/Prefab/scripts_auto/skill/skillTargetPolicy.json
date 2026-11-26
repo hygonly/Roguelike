@@ -1,0 +1,12 @@
+[
+  {
+    "effectID": "101",
+    "targetPolicy": "1",
+    "targetCount": "1"
+  },
+  {
+    "effectID": "102",
+    "targetPolicy": "1",
+    "targetCount": "1"
+  }
+]

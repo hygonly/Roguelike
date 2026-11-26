@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ActiveSkillHandler : SkillHandler
+public class USE_HIT : SkillHandler
 {
     protected override bool TryApply()
     {

@@ -31,9 +31,11 @@ public partial class JsonDataManager
 		ClearAccessorieInfoScript();
 		ClearAccessorieStatInfoScript();
 		ClearMonsterInfoScript();
-		ClearActiveSkillInfoScript();
-		ClearActiveSkillEffectInfoScript();
-		ClearSkillConditionInfoScript();
+		ClearActiveSkillScript();
+		ClearActiveSkillEffectScript();
+		ClearSkillConditionScript();
+		ClearActiveSkillEffectHitScript();
+		ClearSkillTargetPolicyScript();
 
         await UniTask.WhenAll(
 			LoadUserSettingScript(),
@@ -44,9 +46,11 @@ public partial class JsonDataManager
 			LoadAccessorieInfoScript(),
 			LoadAccessorieStatInfoScript(),
 			LoadMonsterInfoScript(),
-			LoadActiveSkillInfoScript(),
-			LoadActiveSkillEffectInfoScript(),
-			LoadSkillConditionInfoScript()
+			LoadActiveSkillScript(),
+			LoadActiveSkillEffectScript(),
+			LoadSkillConditionScript(),
+			LoadActiveSkillEffectHitScript(),
+			LoadSkillTargetPolicyScript()
         );
     }
 }
