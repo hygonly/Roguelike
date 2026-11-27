@@ -3,7 +3,7 @@ using UnityEngine;
 using UniRx;
 using UniRx.Triggers;
 
-public partial class PlayerControl : BaseControl
+public partial class PlayerControl : CreatureControl
 {
     [ReadOnly] private Vector2 mDirection;
     [SerializeField] private float speed = 5f;

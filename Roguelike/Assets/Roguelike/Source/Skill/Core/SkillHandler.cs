@@ -5,7 +5,7 @@ using UnityEngine;
 public interface ISkillHandler
 {
     void OnEnter();
-    void OnUpdate();
+    bool OnUpdate();
     void OnExit();
 }
 
@@ -14,8 +14,10 @@ public abstract class SkillHandler : ISkillHandler
     protected Defines.EffectActionState mEffectActionState;
     protected bool mAppliedEffect;
 
-    protected HashSet<BaseControl> mAppliedTargets = new HashSet<BaseControl>();
+    protected HashSet<CreatureControl> mAppliedTargets = new HashSet<CreatureControl>();
     protected EffectData mEffectData;
+    protected EffectActionTimer mPredelayTimer = new EffectActionTimer();
+
     public EffectData GetEffectData => mEffectData;
 
     public virtual void Reset()
@@ -34,7 +36,7 @@ public abstract class SkillHandler : ISkillHandler
         if (mEffectActionState == Defines.EffectActionState.Enter)
         {
             OnEnter();
-            TransitionNextState();
+            TransitionToNextState();
         }
 
         if (mEffectActionState == Defines.EffectActionState.Update)
@@ -45,14 +47,14 @@ public abstract class SkillHandler : ISkillHandler
         if (mEffectActionState == Defines.EffectActionState.Exit)
         {
             OnExit();
-            TransitionNextState();
+            TransitionToNextState();
         }
     }
 
     public virtual void OnEnter()
     {
         OnAssignedEffectData();
-        TransitionNextState();
+        SetActionDelayTimer(mEffectData.PreDelayPerMilliSeconds);
     }
 
     public virtual void OnExit()
@@ -67,12 +69,17 @@ public abstract class SkillHandler : ISkillHandler
         }
     }
 
-    public virtual void OnUpdate()
+    public virtual bool OnUpdate()
     {
-        
+        return UpdatePreDelayTimer();
     }
 
-    protected void TransitionNextState() => ++mEffectActionState;
+    public void SetActionDelayTimer(int _predelayTickCount) => mPredelayTimer.InitTickCount(_predelayTickCount);
+
+    public bool IsFinished() => mEffectActionState == Defines.EffectActionState.Finish;
+    public bool UpdatePreDelayTimer() => mPredelayTimer.ShouldProgressTick(); 
+
+    protected void TransitionToNextState() => ++mEffectActionState;
 
     protected virtual void OnAssignedEffectData() { }
 

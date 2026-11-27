@@ -1,12 +1,13 @@
-using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
-using UniRx;
-using UniRx.Triggers;
-using UnityEngine;
+using Bounds = HYG.Physics.Bounds;
 
-public abstract class BaseControl : SerializedMonoBehaviour
+public abstract class CreatureControl : SerializedMonoBehaviour
 {
+    public Bounds Bounds => mBounds;
+    public Defines.CreatureType CreatureType => mCreatureType;
+    protected Bounds mBounds;
     protected Defines.CreatureState mState;
+    protected Defines.CreatureType mCreatureType;
 
     protected virtual void Start()
     {
@@ -40,6 +41,8 @@ public abstract class BaseControl : SerializedMonoBehaviour
                 UpdateHit();
                 break;
         }
+
+        mBounds.SetCurrentPosition(transform.position);
     }
 
     protected virtual void UpdateIdle() { }
@@ -50,4 +53,9 @@ public abstract class BaseControl : SerializedMonoBehaviour
     protected virtual void UpdateDead() { }
 
     protected abstract void ChangeState(Defines.CreatureState _creatureState);
+
+    public virtual bool HandleSkillEffect()
+    {
+        return true;
+    }
 }

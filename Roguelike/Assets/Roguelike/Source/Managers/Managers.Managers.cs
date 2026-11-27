@@ -14,6 +14,8 @@ public class Managers : HYG.Manager.Core.Managers<Managers>
     public static DeviceManager Device => Instance.mDevice;
     public static InputManager Input => Instance.mInput;
 
+    public static StageGameModeController GameMode => Instance.mGameMode;
+
     private ResourceManager mResource;
     private DataManager mData;
     private SceneManagerEx mScene;
@@ -24,6 +26,7 @@ public class Managers : HYG.Manager.Core.Managers<Managers>
     private SoundManager mSound;
     private DeviceManager mDevice;
     private InputManager mInput;
+    private StageGameModeController mGameMode;
 
     public void InitManager()
     {
@@ -69,5 +72,10 @@ public class Managers : HYG.Manager.Core.Managers<Managers>
 
         mInstance = null;
         Destroy(gameObject);
+    }
+
+    public void RegistGameModeController(StageGameModeController _gameModeController)
+    {
+        mGameMode = _gameModeController;
     }
 }

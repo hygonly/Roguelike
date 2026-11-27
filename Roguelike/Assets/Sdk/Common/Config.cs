@@ -20,4 +20,9 @@ public class Config
 
     public const string MONSTER_TAG = "Monster";
     public const string GROUND_TAG = "Ground";
+
+    public static int GetUpdateTickGameInterval()
+    {
+        return UPDATE_TICK_GAME_INTERVAL_MS;
+    }
 }

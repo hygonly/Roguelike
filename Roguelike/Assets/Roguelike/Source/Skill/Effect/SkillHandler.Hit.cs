@@ -4,7 +4,26 @@ public class USE_HIT : SkillHandler
 {
     protected override bool TryApply()
     {
-        throw new System.NotImplementedException();
+        Apply();
+        return true;
+    }
+
+    public override bool OnUpdate()
+    {
+        if (base.OnUpdate() == false)
+            return false;
+
+        TryApply();
+        TransitionToNextState();
+        return true;
+    }
+
+    protected override void Apply()
+    {
+        foreach (var target in mAppliedTargets)
+        {
+
+        }
     }
 
     protected override void Revert()

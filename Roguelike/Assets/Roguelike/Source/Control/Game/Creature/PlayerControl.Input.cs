@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public partial class PlayerControl : BaseControl
+public partial class PlayerControl : CreatureControl
 {
     private void BindInputEvents()
     {

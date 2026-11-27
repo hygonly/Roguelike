@@ -62,6 +62,13 @@ public class Defines
         Dead,
     }
 
+    public enum CreatureType
+    {
+        None,
+        Player,
+        Monster,
+    }
+
     public enum WeaponType
     {
         None,
@@ -141,7 +148,7 @@ public class Defines
     public enum TargetPolicy
     {
         None,
-        Enemy,
+        Monster,
         Me,
         All,
     }
@@ -151,5 +158,11 @@ public class Defines
         None,
         Damage,
         FixDamage,
+    }
+
+    public enum BoundsType
+    {
+        Box,
+        Circle,
     }
 }

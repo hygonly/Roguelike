@@ -3,36 +3,24 @@ using UnityEngine;
 
 public abstract class SkillController : MonoBehaviour
 {
-    private List<SkillHandler> mSkillHandlers = new List<SkillHandler>();
-    private bool mInit = false;
+    private Dictionary<int, SkillEffectHandler> mSkillEffectHandlers = new Dictionary<int, SkillEffectHandler>();
+    private int mCurrentEffectIndex;
 
-    public virtual bool Init(Defines.SkillType _skillType, int _skillID)
+    public virtual void Init(Defines.SkillType _skillType, int _skillID)
     {
-        if (mInit == true)
-            return false;
-
-        mSkillHandlers = _skillType.CreateSkillHandlers(_skillID);
-        mInit = true;
-        return true;
+        
     }
 
     public void Execute()
     {
-        if (mInit == true)
+        if (mSkillEffectHandlers.TryGetValue(mCurrentEffectIndex, out var handler) == false)
             return;
 
-        ProgressSkill();
-    }
-
-    public void ProgressSkill()
-    {
-        foreach (var handler in mSkillHandlers)
-            handler.Execute();
+        handler.Execute();
     }
 
     public virtual void Clear()
     {
-        mSkillHandlers.Clear();
-        mInit = false;
+        mSkillEffectHandlers.Clear();
     }
 }
