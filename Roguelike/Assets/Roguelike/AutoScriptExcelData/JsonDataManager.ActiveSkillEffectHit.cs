@@ -13,7 +13,7 @@ using Newtonsoft.Json;
 public class ActiveSkillEffectHitScript
 {
 	public int effectID { get; set; }
-	public Defines.EffectTypeHit effectType { get; set; }
+	public Defines.StatType statType { get; set; }
 	public long skillLevelValueFrom1000 { get; set; }
 	public long skillValueFrom1000 { get; set; }
 

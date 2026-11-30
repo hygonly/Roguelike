@@ -1,0 +1,62 @@
+[
+  {
+    "creatureID": "101",
+    "statType": "1",
+    "statValue10000": "200000"
+  },
+  {
+    "creatureID": "101",
+    "statType": "2",
+    "statValue10000": "80000"
+  },
+  {
+    "creatureID": "101",
+    "statType": "3",
+    "statValue10000": "40000"
+  },
+  {
+    "creatureID": "102",
+    "statType": "1",
+    "statValue10000": "200000"
+  },
+  {
+    "creatureID": "102",
+    "statType": "2",
+    "statValue10000": "80000"
+  },
+  {
+    "creatureID": "102",
+    "statType": "3",
+    "statValue10000": "40000"
+  },
+  {
+    "creatureID": "103",
+    "statType": "1",
+    "statValue10000": "200000"
+  },
+  {
+    "creatureID": "103",
+    "statType": "2",
+    "statValue10000": "80000"
+  },
+  {
+    "creatureID": "103",
+    "statType": "3",
+    "statValue10000": "40000"
+  },
+  {
+    "creatureID": "104",
+    "statType": "1",
+    "statValue10000": "200000"
+  },
+  {
+    "creatureID": "104",
+    "statType": "2",
+    "statValue10000": "80000"
+  },
+  {
+    "creatureID": "104",
+    "statType": "3",
+    "statValue10000": "40000"
+  }
+]

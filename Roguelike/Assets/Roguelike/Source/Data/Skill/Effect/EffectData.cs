@@ -7,6 +7,7 @@ public class EffectData
     EffectRuntimeData mData;
 
     public Defines.SkillType SkillType => mData.SkillType;
+    public Defines.ActiveSkillType ActiveSkillType => mData.ActiveSkillType;
     public int SkillID => mData.SkillID;
     public Defines.EffectType EffectType => mData.EffectType;
     public int EffectID => mData.EffectID;
@@ -16,6 +17,10 @@ public class EffectData
     public float CooldownCost => mData.CooldownCost;
     public float CurrentCooldown => mData.CurrentCooldown;
     public int PreDelayPerMilliSeconds => mData.PreDelayPerMilliSeconds;
+    public Defines.StatType SkillValueFromStatType => mData.SkillValueFromStatType;
+    public long SkillLevelValueFrom1000 => mData.SkillLevelValueFrom1000;
+    public long SkillValueFrom1000 => mData.SkillValueFrom1000;
+
 
     public class Builder<T> where T : EffectData, new()
     {
@@ -37,6 +42,7 @@ public class EffectData
 public struct EffectRuntimeData
 {
     public Defines.SkillType SkillType;
+    public Defines.ActiveSkillType ActiveSkillType;
     public int SkillID;
     public Defines.EffectType EffectType;
     public int EffectID;
@@ -46,6 +52,9 @@ public struct EffectRuntimeData
     public string PreEffectPrefabName;
     public string EffectPrefabName;
     public int PreDelayPerMilliSeconds;
+    public Defines.StatType SkillValueFromStatType;
+    public long SkillLevelValueFrom1000;
+    public long SkillValueFrom1000;
 }
 
 public class TargetPolicyRuntimeData

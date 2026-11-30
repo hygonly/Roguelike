@@ -3,11 +3,16 @@ using Bounds = HYG.Physics.Bounds;
 
 public abstract class CreatureControl : SerializedMonoBehaviour
 {
+    public long CreatureID;
     public Bounds Bounds => mBounds;
     public Defines.CreatureType CreatureType => mCreatureType;
+    public CreatureStatData GetStatData() => mStatData;
+    
     protected Bounds mBounds;
     protected Defines.CreatureState mState;
     protected Defines.CreatureType mCreatureType;
+
+    protected CreatureStatData mStatData;
 
     protected virtual void Start()
     {
@@ -54,8 +59,24 @@ public abstract class CreatureControl : SerializedMonoBehaviour
 
     protected abstract void ChangeState(Defines.CreatureState _creatureState);
 
-    public virtual bool HandleSkillEffect()
+    public virtual bool TryApplyHitEffect(SkillHandler _skillHandler)
     {
+        if (IsInvulnerable() == true)
+            return false;
+
+        _skillHandler.CacluateDamage(this);
         return true;
     }
+
+    public bool IsInvulnerable()
+    {
+        return false;
+    }
+
+    public virtual void SubtractHp(double _finalDamage)
+    {
+
+    }
+
+    public void SetCurrentHP(long _hp) => mStatData.SetHp(_hp);
 }

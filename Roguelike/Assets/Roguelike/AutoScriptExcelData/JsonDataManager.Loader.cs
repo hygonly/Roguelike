@@ -24,7 +24,9 @@ public partial class JsonDataManager
     {
         _loadCount = 0;
 		ClearUserSettingScript();
-		ClearUnitBaseStatInfoScript();
+		ClearPlayerInfoScript();
+		ClearMonsterInfoScript();
+		ClearCreatureBaseStatInfoScript();
 		ClearWeaponInfoScript();
 		ClearWeaponStatInfoScript();
 		ClearWeaponSkillInfoScript();
@@ -39,7 +41,9 @@ public partial class JsonDataManager
 
         await UniTask.WhenAll(
 			LoadUserSettingScript(),
-			LoadUnitBaseStatInfoScript(),
+			LoadPlayerInfoScript(),
+			LoadMonsterInfoScript(),
+			LoadCreatureBaseStatInfoScript(),
 			LoadWeaponInfoScript(),
 			LoadWeaponStatInfoScript(),
 			LoadWeaponSkillInfoScript(),

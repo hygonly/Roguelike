@@ -9,14 +9,19 @@ public interface ISkillHandler
     void OnExit();
 }
 
-public abstract class SkillHandler : ISkillHandler
+public abstract partial class SkillHandler : ISkillHandler
 {
-    protected Defines.EffectActionState mEffectActionState;
-    protected bool mAppliedEffect;
+    public CreatureControl Attacker => mAttacker;
+    public HashSet<CreatureControl> GetAppliedTargets => mAppliedTargets;
 
+    protected CreatureControl mAttacker;
     protected HashSet<CreatureControl> mAppliedTargets = new HashSet<CreatureControl>();
+    
     protected EffectData mEffectData;
     protected EffectActionTimer mPredelayTimer = new EffectActionTimer();
+
+    protected Defines.EffectActionState mEffectActionState;
+    protected bool mAppliedEffect;
 
     public EffectData GetEffectData => mEffectData;
 
