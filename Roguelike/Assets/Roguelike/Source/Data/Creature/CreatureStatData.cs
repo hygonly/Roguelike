@@ -29,7 +29,6 @@ public class CreatureStatData : StatCore
 
     public void SetMaxHp(long _maxHp)
     {
-        mHp = _maxHp;
         mMaxHp = _maxHp;
     }
 

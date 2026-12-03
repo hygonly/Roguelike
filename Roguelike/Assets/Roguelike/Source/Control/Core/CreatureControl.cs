@@ -1,7 +1,7 @@
 using Sirenix.OdinInspector;
 using Bounds = HYG.Physics.Bounds;
 
-public abstract class CreatureControl : SerializedMonoBehaviour
+public abstract partial class CreatureControl : SerializedMonoBehaviour
 {
     public long CreatureID;
     public Bounds Bounds => mBounds;
@@ -64,7 +64,8 @@ public abstract class CreatureControl : SerializedMonoBehaviour
         if (IsInvulnerable() == true)
             return false;
 
-        _skillHandler.CacluateDamage(this);
+        double damage = _skillHandler.CacluateDamage(this);
+        SubtractHp(damage);
         return true;
     }
 
