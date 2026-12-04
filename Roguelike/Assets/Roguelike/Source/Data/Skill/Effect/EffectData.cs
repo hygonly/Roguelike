@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Bounds = HYG.Physics.Bounds;
 
 public class EffectData
 {
@@ -21,6 +20,8 @@ public class EffectData
     public long SkillLevelValueFrom1000 => mData.SkillLevelValueFrom1000;
     public long SkillValueFrom1000 => mData.SkillValueFrom1000;
 
+    public TargetPolicyRuntimeData GetTargetPolicyData() => mTargetPolicyRuntimeData;
+    protected TargetPolicyRuntimeData mTargetPolicyRuntimeData;
 
     public class Builder<T> where T : EffectData, new()
     {
@@ -62,13 +63,11 @@ public class TargetPolicyRuntimeData
     public CreatureControl Owner => mOwner;
     public Defines.TargetPolicy TargetPolicy => mTargetPolicy;
     public int TargetCount => mTargetCount;
-    public Bounds AttackRange => mAttackRange;
-
+    
     private CreatureControl mOwner;
     private Defines.TargetPolicy mTargetPolicy;
     private int mTargetCount;
-    private Bounds mAttackRange;
-
+    
     public HashSet<CreatureControl> GetTargetCandidates(HashSet<CreatureControl> _creatures)
     {
         if (mTargetPolicy == Defines.TargetPolicy.None)

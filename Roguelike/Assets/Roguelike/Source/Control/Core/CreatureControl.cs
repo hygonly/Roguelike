@@ -1,15 +1,17 @@
 using Sirenix.OdinInspector;
-using Bounds = HYG.Physics.Bounds;
+using System;
+using UnityEngine;
 
 public abstract partial class CreatureControl : SerializedMonoBehaviour
 {
     public long CreatureID;
-    public Bounds Bounds => mBounds;
     public Defines.CreatureType CreatureType => mCreatureType;
     public CreatureStatData GetStatData() => mStatData;
     
-    protected Bounds mBounds;
+    [SerializeField, ReadOnly] 
     protected Defines.CreatureState mState;
+    
+    [SerializeField, ReadOnly] 
     protected Defines.CreatureType mCreatureType;
 
     protected CreatureStatData mStatData;
@@ -46,8 +48,6 @@ public abstract partial class CreatureControl : SerializedMonoBehaviour
                 UpdateHit();
                 break;
         }
-
-        mBounds.SetCurrentPosition(transform.position);
     }
 
     protected virtual void UpdateIdle() { }
@@ -76,7 +76,8 @@ public abstract partial class CreatureControl : SerializedMonoBehaviour
 
     public virtual void SubtractHp(double _finalDamage)
     {
-
+        var subHp = mStatData.GetCalcHp() - _finalDamage;
+        SetCurrentHP((long)subHp);
     }
 
     public void SetCurrentHP(long _hp) => mStatData.SetHp(_hp);

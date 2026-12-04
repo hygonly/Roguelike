@@ -645,6 +645,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes: []
+  CreatureID: 0
+  mState: 0
+  mCreatureType: 0
   speed: 5
   decelerationTime: 0.03
   jumpPower: 5
