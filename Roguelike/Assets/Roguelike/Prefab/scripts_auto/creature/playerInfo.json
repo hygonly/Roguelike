@@ -1,0 +1,26 @@
+[
+  {
+    "playerID": "101",
+    "basicSkillID": "101",
+    "skill1ID": "111",
+    "skill2ID": "121"
+  },
+  {
+    "playerID": "102",
+    "basicSkillID": "102",
+    "skill1ID": "112",
+    "skill2ID": "122"
+  },
+  {
+    "playerID": "103",
+    "basicSkillID": "103",
+    "skill1ID": "113",
+    "skill2ID": "123"
+  },
+  {
+    "playerID": "104",
+    "basicSkillID": "104",
+    "skill1ID": "114",
+    "skill2ID": "124"
+  }
+]

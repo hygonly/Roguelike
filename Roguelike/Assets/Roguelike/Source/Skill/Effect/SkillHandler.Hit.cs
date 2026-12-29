@@ -1,34 +1,55 @@
 using UnityEngine;
 
-public class USE_HIT : SkillHandler
+public abstract partial class SkillHandler : ISkillHandler
 {
-    protected override bool TryApply()
+    public double CacluateDamage(CreatureControl _target)
     {
-        Apply();
-        return true;
+        var caculator = new DamageCaculator.Builder()
+                                           .SetHandler(this)
+                                           .Build();
+
+        bool isBasicAttack = mEffectData.ActiveSkillType == Defines.ActiveSkillType.Basic;
+
+        var caculateDamage = caculator.GetCaculateDamage(_target, isBasicAttack);
+        return caculateDamage;
     }
+}
 
-    public override bool OnUpdate()
+public class DamageCaculator
+{
+    SkillHandler mSkillHandler;
+
+    public double GetCaculateDamage(CreatureControl _target, bool _isBasicAttack)
     {
-        if (base.OnUpdate() == false)
-            return false;
+        var statData = _target.GetStatData();
+        
+        double caculateDamage = 0d;
+        var attacker = mSkillHandler.Attacker.GetStatData();
+        var effectData = mSkillHandler.GetEffectData;
+        var skillValue = effectData.SkillValueFrom1000.From1000() * attacker.GetFinalStat(effectData.SkillValueFromStatType);
 
-        TryApply();
-        TransitionToNextState();
-        return true;
-    }
-
-    protected override void Apply()
-    {
-        foreach (var target in mAppliedTargets)
+        if (_isBasicAttack == true)
         {
-
+            caculateDamage = statData.GetCaculateBasicAttackDamage(attacker, skillValue);
         }
+        else
+        {
+            caculateDamage = statData.GetCaculateSkillDamage(attacker, skillValue);
+        }
+
+        return caculateDamage;
     }
 
-    protected override void Revert()
+    public class Builder
     {
+        DamageCaculator mCaculator = new DamageCaculator();
 
+        public Builder SetHandler(SkillHandler _handler)
+        {
+            mCaculator.mSkillHandler = _handler;
+            return this;
+        }
+
+        public DamageCaculator Build() => mCaculator;
     }
-
 }

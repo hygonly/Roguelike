@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Bounds = HYG.Physics.Bounds;
 
 public class EffectData
 {
     EffectRuntimeData mData;
 
     public Defines.SkillType SkillType => mData.SkillType;
+    public Defines.ActiveSkillType ActiveSkillType => mData.ActiveSkillType;
     public int SkillID => mData.SkillID;
     public Defines.EffectType EffectType => mData.EffectType;
     public int EffectID => mData.EffectID;
@@ -16,6 +16,12 @@ public class EffectData
     public float CooldownCost => mData.CooldownCost;
     public float CurrentCooldown => mData.CurrentCooldown;
     public int PreDelayPerMilliSeconds => mData.PreDelayPerMilliSeconds;
+    public Defines.StatType SkillValueFromStatType => mData.SkillValueFromStatType;
+    public long SkillLevelValueFrom1000 => mData.SkillLevelValueFrom1000;
+    public long SkillValueFrom1000 => mData.SkillValueFrom1000;
+
+    public TargetPolicyRuntimeData GetTargetPolicyData() => mTargetPolicyRuntimeData;
+    protected TargetPolicyRuntimeData mTargetPolicyRuntimeData;
 
     public class Builder<T> where T : EffectData, new()
     {
@@ -37,6 +43,7 @@ public class EffectData
 public struct EffectRuntimeData
 {
     public Defines.SkillType SkillType;
+    public Defines.ActiveSkillType ActiveSkillType;
     public int SkillID;
     public Defines.EffectType EffectType;
     public int EffectID;
@@ -46,6 +53,9 @@ public struct EffectRuntimeData
     public string PreEffectPrefabName;
     public string EffectPrefabName;
     public int PreDelayPerMilliSeconds;
+    public Defines.StatType SkillValueFromStatType;
+    public long SkillLevelValueFrom1000;
+    public long SkillValueFrom1000;
 }
 
 public class TargetPolicyRuntimeData
@@ -53,13 +63,11 @@ public class TargetPolicyRuntimeData
     public CreatureControl Owner => mOwner;
     public Defines.TargetPolicy TargetPolicy => mTargetPolicy;
     public int TargetCount => mTargetCount;
-    public Bounds AttackRange => mAttackRange;
-
+    
     private CreatureControl mOwner;
     private Defines.TargetPolicy mTargetPolicy;
     private int mTargetCount;
-    private Bounds mAttackRange;
-
+    
     public HashSet<CreatureControl> GetTargetCandidates(HashSet<CreatureControl> _creatures)
     {
         if (mTargetPolicy == Defines.TargetPolicy.None)

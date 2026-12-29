@@ -1,13 +1,20 @@
 using Sirenix.OdinInspector;
-using Bounds = HYG.Physics.Bounds;
+using System;
+using UnityEngine;
 
-public abstract class CreatureControl : SerializedMonoBehaviour
+public abstract partial class CreatureControl : SerializedMonoBehaviour
 {
-    public Bounds Bounds => mBounds;
+    public long CreatureID;
     public Defines.CreatureType CreatureType => mCreatureType;
-    protected Bounds mBounds;
+    public CreatureStatData GetStatData() => mStatData;
+    
+    [SerializeField, ReadOnly] 
     protected Defines.CreatureState mState;
+    
+    [SerializeField, ReadOnly] 
     protected Defines.CreatureType mCreatureType;
+
+    protected CreatureStatData mStatData;
 
     protected virtual void Start()
     {
@@ -41,8 +48,6 @@ public abstract class CreatureControl : SerializedMonoBehaviour
                 UpdateHit();
                 break;
         }
-
-        mBounds.SetCurrentPosition(transform.position);
     }
 
     protected virtual void UpdateIdle() { }
@@ -54,8 +59,26 @@ public abstract class CreatureControl : SerializedMonoBehaviour
 
     protected abstract void ChangeState(Defines.CreatureState _creatureState);
 
-    public virtual bool HandleSkillEffect()
+    public virtual bool TryApplyHitEffect(SkillHandler _skillHandler)
     {
+        if (IsInvulnerable() == true)
+            return false;
+
+        double damage = _skillHandler.CacluateDamage(this);
+        SubtractHp(damage);
         return true;
     }
+
+    public bool IsInvulnerable()
+    {
+        return false;
+    }
+
+    public virtual void SubtractHp(double _finalDamage)
+    {
+        var subHp = mStatData.GetCalcHp() - _finalDamage;
+        SetCurrentHP((long)subHp);
+    }
+
+    public void SetCurrentHP(long _hp) => mStatData.SetHp(_hp);
 }

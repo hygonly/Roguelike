@@ -50,6 +50,9 @@ public class Defines
         BaseHp,
         BaseAttack,
         BaseDefense,
+        IncreaseMaxHp,
+        IncreaseAttack,
+        IncreaseDefense,
     }
 
     public enum CreatureState
@@ -108,6 +111,7 @@ public class Defines
 
     public enum ActiveSkillType
     {
+        None,
         Basic,
         Skill,
         PassiveSkill,
